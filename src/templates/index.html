@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolam Design Generation - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        .feature-card {
+            transition: transform 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .pattern-preview {
+            width: 100%;
+            height: 200px;
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-dharmachakra"></i> Kolam Design
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/generator/">Generator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/gallery/">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about/">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Kolam Design Generation</h1>
+                    <p class="lead mb-4">
+                        Create beautiful, mathematically-inspired Kolam patterns using advanced algorithms.
+                        Generate patterns with different symmetry types, complexity levels, and artistic styles.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="/generator/" class="btn btn-primary btn-lg">
+                            <i class="fas fa-magic"></i> Start Creating
+                        </a>
+                        <a href="/gallery/" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-images"></i> View Gallery
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="pattern-preview">
+                        <i class="fas fa-dharmachakra fa-5x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-5 fw-bold">Features</h2>
+                    <p class="lead text-muted">Powerful tools for creating and managing Kolam patterns</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-cogs fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Advanced Generation</h5>
+                            <p class="card-text">
+                                Generate patterns with multiple symmetry types, complexity levels,
+                                and customizable parameters using sophisticated algorithms.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-palette fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Visualization</h5>
+                            <p class="card-text">
+                                Visualize patterns with multiple styles and export to various formats
+                                including PNG, JPG, PDF, and SVG.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Community</h5>
+                            <p class="card-text">
+                                Share your patterns with the community, create collections,
+                                and discover new designs created by other users.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-12 mb-5">
+                    <h2 class="display-5 fw-bold">Platform Statistics</h2>
+                    <p class="lead text-muted">Join our growing community of Kolam artists</p>
+                </div>
+            </div>
+            <div class="row g-4" id="statistics">
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <h3 class="display-4 fw-bold text-primary" id="total-patterns">0</h3>
+                        <p class="text-muted">Patterns Generated</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <h3 class="display-4 fw-bold text-primary" id="public-patterns">0</h3>
+                        <p class="text-muted">Public Patterns</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <h3 class="display-4 fw-bold text-primary" id="featured-patterns">0</h3>
+                        <p class="text-muted">Featured Patterns</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <h3 class="display-4 fw-bold text-primary" id="user-patterns">0</h3>
+                        <p class="text-muted">Your Patterns</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Patterns Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-5 fw-bold">Recent Patterns</h2>
+                    <p class="lead text-muted">Latest creations from our community</p>
+                </div>
+            </div>
+            <div class="row g-4" id="recent-patterns">
+                <!-- Recent patterns will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Kolam Design Generation</h5>
+                    <p class="text-muted">
+                        A project by M.G.M.'s College of Engineering, Nanded
+                        <br>Department of Information Technology
+                        <br>Subject: Project Phase 1 (BTITP709)
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/generator/" class="text-muted">Pattern Generator</a></li>
+                        <li><a href="/gallery/" class="text-muted">Pattern Gallery</a></li>
+                        <li><a href="/about/" class="text-muted">About</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="text-muted mb-0">&copy; 2024 Kolam Design Generation. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load statistics
+        fetch('/api/statistics/')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('total-patterns').textContent = data.total_patterns || 0;
+                document.getElementById('public-patterns').textContent = data.public_patterns || 0;
+                document.getElementById('featured-patterns').textContent = data.featured_patterns || 0;
+                document.getElementById('user-patterns').textContent = data.user_patterns || 0;
+            })
+            .catch(error => console.error('Error loading statistics:', error));
+
+        // Load recent patterns
+        fetch('/api/patterns/?limit=6')
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('recent-patterns');
+                if (data.results && data.results.length > 0) {
+                    data.results.forEach(pattern => {
+                        const col = document.createElement('div');
+                        col.className = 'col-md-4';
+                        col.innerHTML = `
+                            <div class="card">
+                                <div class="pattern-preview">
+                                    <i class="fas fa-dharmachakra fa-3x text-muted"></i>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title">${pattern.name || 'Untitled Pattern'}</h6>
+                                    <p class="card-text text-muted">
+                                        ${pattern.symmetry_type} • ${pattern.complexity_level}
+                                        <br>Quality: ${(pattern.quality_score * 100).toFixed(1)}%
+                                    </p>
+                                </div>
+                            </div>
+                        `;
+                        container.appendChild(col);
+                    });
+                } else {
+                    container.innerHTML = '<div class="col-12 text-center"><p class="text-muted">No patterns available yet.</p></div>';
+                }
+            })
+            .catch(error => console.error('Error loading recent patterns:', error));
+    </script>
+</body>
+</html>
+
+

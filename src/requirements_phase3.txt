@@ -1,0 +1,21 @@
+# Phase 3: Kolam Generator Prototype Requirements
+# Core dependencies
+numpy>=1.21.0
+matplotlib>=3.5.0
+seaborn>=0.11.0
+scipy>=1.7.0
+
+# Optional dependencies for enhanced functionality
+# Uncomment if you need these features:
+# opencv-python>=4.5.0  # For advanced image processing
+# networkx>=2.6.0        # For graph analysis
+# scikit-learn>=1.0.0    # For machine learning features
+# psutil>=5.8.0          # For system monitoring
+# tqdm>=4.62.0           # For progress bars
+
+# Development dependencies
+pytest>=6.2.0
+black>=21.0.0
+flake8>=3.9.0
+
+

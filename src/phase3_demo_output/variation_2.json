@@ -1,0 +1,108 @@
+{
+  "pattern": {
+    "grid_size": [
+      6,
+      6
+    ],
+    "dots": [
+      "GridPoint(x=np.float64(0.0), y=np.float64(0.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(1.0), y=np.float64(0.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(2.0), y=np.float64(0.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(3.0), y=np.float64(0.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(4.0), y=np.float64(0.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(5.0), y=np.float64(0.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(0.0), y=np.float64(1.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(1.0), y=np.float64(1.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(2.0), y=np.float64(1.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(3.0), y=np.float64(1.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(4.0), y=np.float64(1.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(5.0), y=np.float64(1.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(0.0), y=np.float64(2.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(1.0), y=np.float64(2.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(2.0), y=np.float64(2.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(3.0), y=np.float64(2.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(4.0), y=np.float64(2.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(5.0), y=np.float64(2.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(0.0), y=np.float64(3.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(1.0), y=np.float64(3.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(2.0), y=np.float64(3.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(3.0), y=np.float64(3.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(4.0), y=np.float64(3.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(5.0), y=np.float64(3.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(0.0), y=np.float64(4.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(1.0), y=np.float64(4.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(2.0), y=np.float64(4.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(3.0), y=np.float64(4.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(4.0), y=np.float64(4.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(5.0), y=np.float64(4.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(0.0), y=np.float64(5.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(1.0), y=np.float64(5.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(2.0), y=np.float64(5.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(3.0), y=np.float64(5.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(4.0), y=np.float64(5.0), is_dot=True, is_connected=False, connection_count=0)",
+      "GridPoint(x=np.float64(5.0), y=np.float64(5.0), is_dot=True, is_connected=False, connection_count=0)"
+    ],
+    "symmetry_type": "radial",
+    "complexity_level": "basic",
+    "pattern_data": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "metadata": {
+      "generation_time": 0.0,
+      "symmetry_score": 0.0,
+      "complexity_score": 0.0
+    }
+  },
+  "generation_time": 0.0,
+  "complexity_score": 0.0,
+  "symmetry_score": 0.0,
+  "quality_score": 0.0,
+  "metadata": {}
+}

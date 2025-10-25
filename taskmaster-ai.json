@@ -1,0 +1,71 @@
+{
+  "project": {
+    "name": "Kolam Design Generation",
+    "description": "A computer program to identify design principles behind traditional Kolam designs and recreate them programmatically",
+    "institution": "M.G.M.'s College of Engineering, Nanded",
+    "department": "Information Technology",
+    "subject": "Project Phase 1 (BTITP709)",
+    "theme": "Heritage & Culture"
+  },
+  "team": {
+    "members": [
+      {
+        "name": "Achul Patange",
+        "roll_no": "55",
+        "role": "Backend Developer"
+      },
+      {
+        "name": "Nirupama Pujari", 
+        "roll_no": "18",
+        "role": "Full Stack Developer / ML Lead"
+      },
+      {
+        "name": "Pruchi Kadam",
+        "roll_no": "13", 
+        "role": "Frontend Developer / UI Designer"
+      }
+    ],
+    "faculty": {
+      "in_charge": "Manisha A. Manjramkar",
+      "hod": "Mr. S. A. Hashmi"
+    }
+  },
+  "tech_stack": {
+    "language": "Python",
+    "framework": "Django / Streamlit",
+    "visualization": "Matplotlib / Turtle Graphics / Canvas",
+    "optional": ["OpenCV", "NumPy", "PIL"],
+    "database": "SQLite"
+  },
+  "milestones": [
+    {
+      "phase": "Phase 1",
+      "deliverable": "Literature Review + Dataset Collection",
+      "timeline": "Week 1-3"
+    },
+    {
+      "phase": "Phase 2", 
+      "deliverable": "Algorithm Design + Pattern Logic",
+      "timeline": "Week 4-6"
+    },
+    {
+      "phase": "Phase 3",
+      "deliverable": "Kolam Generator Prototype", 
+      "timeline": "Week 7-9"
+    },
+    {
+      "phase": "Phase 4",
+      "deliverable": "Web Application Integration",
+      "timeline": "Week 10-12"
+    },
+    {
+      "phase": "Final",
+      "deliverable": "Presentation + Report Submission",
+      "timeline": "Week 13-14"
+    }
+  ],
+  "current_phase": "Phase 1",
+  "status": "initialized"
+}
+
+

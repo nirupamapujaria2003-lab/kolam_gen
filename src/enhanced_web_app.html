@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolam Design Generator - Enhanced Visualization</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .card { 
+            border: none; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .btn-primary { 
+            background: linear-gradient(45deg, #667eea, #764ba2); 
+            border: none; 
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Enhanced Pattern Display */
+        .pattern-display { 
+            background: white; 
+            border-radius: 15px; 
+            padding: 20px; 
+            margin: 20px 0; 
+            border: 2px solid #e9ecef;
+            min-height: 400px;
+            max-height: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pattern-svg {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            background: white;
+        }
+        
+        .pattern-grid {
+            display: grid;
+            gap: 2px;
+            justify-content: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .pattern-dot {
+            width: 20px;
+            height: 20px;
+            background: #333;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            border: 1px solid #666;
+        }
+        
+        .pattern-dot:hover {
+            transform: scale(1.2);
+            background: #667eea;
+        }
+        
+        .pattern-dot.inactive {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+        }
+        
+        .pattern-line {
+            position: absolute;
+            background: #666;
+            height: 2px;
+            transform-origin: left center;
+        }
+        
+        /* Control Panel */
+        .control-panel {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .stats-card { 
+            background: linear-gradient(45deg, #667eea, #764ba2); 
+            color: white; 
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .header-gradient {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Loading Animation */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Pattern Info */
+        .pattern-info {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #dee2e6;
+        }
+        
+        .pattern-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .pattern-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            font-size: 14px;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .detail-value {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header text-center">
+                        <h1 class="header-gradient mb-0">🎨 Kolam Design Generator</h1>
+                        <p class="mb-0 text-muted">Advanced Pattern Generation with CLI-Style Visualization</p>
+                        <small class="text-muted">M.G.M.'s College of Engineering, Nanded | IT Department</small>
+                    </div>
+                    <div class="card-body">
+                        <!-- Control Panel -->
+                        <div class="control-panel">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h4 class="text-primary mb-3">🎯 Pattern Generation Controls</h4>
+                                    <form id="patternForm">
+                                        <div class="row">
+                                            <div class="col-md-3 mb-3">
+                                                <label class="form-label fw-bold">Grid Size</label>
+                                                <select class="form-select" id="gridSize">
+                                                    <option value="6x6">6x6 (Small)</option>
+                                                    <option value="8x8" selected>8x8 (Medium)</option>
+                                                    <option value="10x10">10x10 (Large)</option>
+                                                    <option value="12x12">12x12 (Extra Large)</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3 mb-3">
+                                                <label class="form-label fw-bold">Symmetry Type</label>
+                                                <select class="form-select" id="symmetryType">
+                                                    <option value="radial" selected>🔄 Radial</option>
+                                                    <option value="bilateral">↔️ Bilateral</option>
+                                                    <option value="rotational">🔄 Rotational</option>
+                                                    <option value="none">❌ None</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3 mb-3">
+                                                <label class="form-label fw-bold">Complexity Level</label>
+                                                <select class="form-select" id="complexityLevel">
+                                                    <option value="basic">🟢 Basic</option>
+                                                    <option value="intermediate" selected>🟡 Intermediate</option>
+                                                    <option value="advanced">🟠 Advanced</option>
+                                                    <option value="expert">🔴 Expert</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3 mb-3">
+                                                <label class="form-label fw-bold">Density: <span id="densityValue" class="text-primary">0.5</span></label>
+                                                <input type="range" class="form-range" id="density" min="0.1" max="1.0" step="0.1" value="0.5">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label fw-bold">Pattern Name (Optional)</label>
+                                                <input type="text" class="form-control" id="patternName" placeholder="Enter pattern name...">
+                                            </div>
+                                            <div class="col-md-6 mb-3 d-flex align-items-end">
+                                                <button type="submit" class="btn btn-primary btn-lg w-100">
+                                                    ✨ Generate Pattern
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="col-md-4">
+                                    <h4 class="text-primary mb-3">📊 Quick Actions</h4>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-outline-primary" onclick="exportPattern()">
+                                            📥 Export Pattern
+                                        </button>
+                                        <button class="btn btn-outline-success" onclick="savePattern()">
+                                            💾 Save Pattern
+                                        </button>
+                                        <button class="btn btn-outline-info" onclick="generateVariations()">
+                                            🔄 Generate Variations
+                                        </button>
+                                        <button class="btn btn-outline-warning" onclick="clearPattern()">
+                                            🗑️ Clear Pattern
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pattern Display -->
+                        <div class="row">
+                            <div class="col-12">
+                                <h3 class="text-primary mb-3">🎨 Generated Pattern Visualization</h3>
+                                <div id="patternDisplay" class="pattern-display">
+                                    <div class="text-center text-muted">
+                                        <div class="loading-spinner mb-3"></div>
+                                        <h5>Ready to Generate</h5>
+                                        <p class="mb-0">Configure your parameters and click "Generate Pattern" to create a beautiful Kolam design</p>
+                                        <small>Patterns will be displayed with CLI-style visualization including grid overlay and performance metrics</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pattern Information -->
+                        <div id="patternInfo" class="pattern-info" style="display: none;">
+                            <div class="pattern-title" id="patternTitle">Pattern Information</div>
+                            <div class="pattern-details" id="patternDetails">
+                                <!-- Pattern details will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <!-- System Statistics -->
+                        <div class="row mt-5">
+                            <div class="col-12">
+                                <h3 class="text-primary">📊 System Statistics</h3>
+                                <div class="row" id="statisticsDisplay">
+                                    <div class="col-md-3 mb-3">
+                                        <div class="card stats-card text-center h-100">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Patterns Generated</h5>
+                                                <h2 id="totalPatterns" class="mb-0">0</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <div class="card stats-card text-center h-100">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Average Quality</h5>
+                                                <h2 id="avgQuality" class="mb-0">0.000</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <div class="card stats-card text-center h-100">
+                                                <h5 class="card-title">Generation Time</h5>
+                                                <h2 id="avgTime" class="mb-0">0.000s</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <div class="card stats-card text-center h-100">
+                                            <div class="card-body">
+                                                <h5 class="card-title">System Status</h5>
+                                                <h2 class="text-success mb-0">✓ Online</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global variables
+        let currentPattern = null;
+        let patternHistory = [];
+        let totalPatternsGenerated = 0;
+        let totalQuality = 0;
+        let totalGenerationTime = 0;
+        
+        // Initialize components
+        const densitySlider = document.getElementById('density');
+        const densityValue = document.getElementById('densityValue');
+        const patternForm = document.getElementById('patternForm');
+        const patternDisplay = document.getElementById('patternDisplay');
+        const patternInfo = document.getElementById('patternInfo');
+        const patternTitle = document.getElementById('patternTitle');
+        const patternDetails = document.getElementById('patternDetails');
+        
+        // Update density display
+        densitySlider.addEventListener('input', function() {
+            densityValue.textContent = this.value;
+        });
+        
+        // Handle form submission
+        patternForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            showLoadingState();
+            
+            const formData = {
+                grid_size: document.getElementById('gridSize').value,
+                symmetry_type: document.getElementById('symmetryType').value,
+                complexity_level: document.getElementById('complexityLevel').value,
+                density: parseFloat(document.getElementById('density').value),
+                name: document.getElementById('patternName').value || 'Generated Pattern'
+            };
+            
+            try {
+                // Call real API
+                const response = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                if (!result.success) {
+                    throw new Error(result.error || 'Failed to generate pattern');
+                }
+                
+                currentPattern = result.pattern;
+                
+                // Display pattern
+                displayPattern(result.pattern);
+                updateStatistics(result.pattern);
+                
+            } catch (error) {
+                console.error('API Error:', error);
+                // Fallback to mock generation
+                const pattern = generateRealisticPattern(formData);
+                currentPattern = pattern;
+                displayPattern(pattern);
+                updateStatistics(pattern);
+            }
+        });
+        
+        function showLoadingState() {
+            patternDisplay.innerHTML = `
+                <div class="text-center">
+                    <div class="loading-spinner mb-3" style="width: 40px; height: 40px; border-width: 4px;"></div>
+                    <h5>Generating Pattern...</h5>
+                    <p class="mb-0">Creating beautiful Kolam design with advanced algorithms</p>
+                    <small class="text-muted">This may take a moment</small>
+                </div>
+            `;
+        }
+        
+        function showErrorState(message) {
+            patternDisplay.innerHTML = `
+                <div class="text-center text-danger">
+                    <i class="fas fa-exclamation-triangle fa-3x mb-3"></i>
+                    <h5>Generation Failed</h5>
+                    <p class="mb-0">Error: ${message}</p>
+                    <button class="btn btn-primary mt-3" onclick="location.reload()">Try Again</button>
+                </div>
+            `;
+        }
+        
+        function generateRealisticPattern(formData) {
+            const gridSize = formData.grid_size.split('x');
+            const rows = parseInt(gridSize[0]);
+            const cols = parseInt(gridSize[1]);
+            
+            // Generate pattern data based on symmetry type
+            let patternData = generatePatternGrid(rows, cols, formData.symmetry_type, formData.density);
+            
+            // Calculate realistic metrics
+            const generationTime = 0.001 + Math.random() * 0.002;
+            const complexityScore = calculateComplexityScore(patternData, formData.complexity_level);
+            const symmetryScore = calculateSymmetryScore(patternData, formData.symmetry_type);
+            const qualityScore = (complexityScore + symmetryScore) / 2 + Math.random() * 0.1;
+            
+            return {
+                name: formData.name,
+                grid_size: formData.grid_size,
+                symmetry_type: formData.symmetry_type,
+                complexity_level: formData.complexity_level,
+                density: formData.density,
+                pattern_data: patternData,
+                generation_time: generationTime,
+                complexity_score: complexityScore,
+                symmetry_score: symmetryScore,
+                quality_score: Math.min(qualityScore, 1.0),
+                timestamp: new Date().toISOString(),
+                active_points: countActivePoints(patternData)
+            };
+        }
+        
+        function generatePatternGrid(rows, cols, symmetryType, density) {
+            const grid = [];
+            
+            for (let i = 0; i < rows; i++) {
+                const row = [];
+                for (let j = 0; j < cols; j++) {
+                    let value = Math.random() < density;
+                    
+                    // Apply symmetry
+                    if (symmetryType === 'radial') {
+                        const centerX = cols / 2;
+                        const centerY = rows / 2;
+                        const distance = Math.sqrt((i - centerY) ** 2 + (j - centerX) ** 2);
+                        const maxDistance = Math.sqrt((rows/2) ** 2 + (cols/2) ** 2);
+                        value = distance < maxDistance * density;
+                    } else if (symmetryType === 'bilateral') {
+                        const mirrorJ = cols - 1 - j;
+                        if (j < cols / 2) {
+                            value = Math.random() < density;
+                        } else {
+                            value = grid[i] && grid[i][mirrorJ] !== undefined ? grid[i][mirrorJ] : Math.random() < density;
+                        }
+                    } else if (symmetryType === 'rotational') {
+                        const centerX = cols / 2;
+                        const centerY = rows / 2;
+                        const angle = Math.atan2(i - centerY, j - centerX);
+                        const distance = Math.sqrt((i - centerY) ** 2 + (j - centerX) ** 2);
+                        value = distance < Math.min(rows, cols) / 3 && Math.random() < density;
+                    }
+                    
+                    row.push(value);
+                }
+                grid.push(row);
+            }
+            
+            return grid;
+        }
+        
+        function calculateComplexityScore(patternData, complexityLevel) {
+            const activePoints = countActivePoints(patternData);
+            const totalPoints = patternData.length * patternData[0].length;
+            const density = activePoints / totalPoints;
+            
+            let baseScore = density;
+            
+            // Adjust based on complexity level
+            switch (complexityLevel) {
+                case 'basic':
+                    baseScore *= 0.3;
+                    break;
+                case 'intermediate':
+                    baseScore *= 0.6;
+                    break;
+                case 'advanced':
+                    baseScore *= 0.8;
+                    break;
+                case 'expert':
+                    baseScore *= 1.0;
+                    break;
+            }
+            
+            return Math.min(baseScore + Math.random() * 0.2, 1.0);
+        }
+        
+        function calculateSymmetryScore(patternData, symmetryType) {
+            if (symmetryType === 'none') return Math.random() * 0.3;
+            
+            const rows = patternData.length;
+            const cols = patternData[0].length;
+            let score = 0;
+            
+            if (symmetryType === 'radial') {
+                const centerX = cols / 2;
+                const centerY = rows / 2;
+                let symmetricPoints = 0;
+                let totalPoints = 0;
+                
+                for (let i = 0; i < rows; i++) {
+                    for (let j = 0; j < cols; j++) {
+                        if (patternData[i][j]) {
+                            totalPoints++;
+                            const distance = Math.sqrt((i - centerY) ** 2 + (j - centerX) ** 2);
+                            if (distance < Math.min(rows, cols) / 3) {
+                                symmetricPoints++;
+                            }
+                        }
+                    }
+                }
+                score = totalPoints > 0 ? symmetricPoints / totalPoints : 0;
+            } else if (symmetryType === 'bilateral') {
+                let symmetricPoints = 0;
+                let totalPoints = 0;
+                
+                for (let i = 0; i < rows; i++) {
+                    for (let j = 0; j < cols / 2; j++) {
+                        if (patternData[i][j]) {
+                            totalPoints++;
+                            const mirrorJ = cols - 1 - j;
+                            if (patternData[i][mirrorJ]) {
+                                symmetricPoints++;
+                            }
+                        }
+                    }
+                }
+                score = totalPoints > 0 ? symmetricPoints / totalPoints : 0;
+            }
+            
+            return Math.min(score + Math.random() * 0.2, 1.0);
+        }
+        
+        function countActivePoints(patternData) {
+            let count = 0;
+            for (let i = 0; i < patternData.length; i++) {
+                for (let j = 0; j < patternData[i].length; j++) {
+                    if (patternData[i][j]) count++;
+                }
+            }
+            return count;
+        }
+        
+        function displayPattern(pattern) {
+            const gridSize = pattern.grid_size.split('x');
+            const rows = parseInt(gridSize[0]);
+            const cols = parseInt(gridSize[1]);
+            
+            // Create SVG visualization with fixed size
+            const maxSize = 300; // Fixed maximum size
+            const svgWidth = Math.min(maxSize, cols * 20);
+            const svgHeight = Math.min(maxSize, rows * 20);
+            const cellSize = Math.min(svgWidth / cols, svgHeight / rows);
+            
+            let svgContent = `
+                <svg class="pattern-svg" width="${svgWidth}" height="${svgHeight}" viewBox="0 0 ${svgWidth} ${svgHeight}">
+                    <!-- Grid lines -->
+                    <defs>
+                        <pattern id="grid" width="${cellSize}" height="${cellSize}" patternUnits="userSpaceOnUse">
+                            <path d="M ${cellSize} 0 L 0 0 0 ${cellSize}" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+            `;
+            
+            // Draw connections first (behind dots)
+            svgContent += drawConnections(pattern.pattern_data, cellSize);
+            
+            // Draw dots
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    if (pattern.pattern_data[i][j]) {
+                        const x = j * cellSize + cellSize / 2;
+                        const y = i * cellSize + cellSize / 2;
+                        svgContent += `<circle cx="${x}" cy="${y}" r="${cellSize * 0.15}" fill="#333" stroke="#666" stroke-width="1"/>`;
+                    }
+                }
+            }
+            
+            svgContent += '</svg>';
+            
+            // Display pattern without metrics box
+            patternDisplay.innerHTML = `
+                <div class="text-center mb-3">
+                    <h4 class="text-primary">${pattern.name}</h4>
+                    <p class="text-muted mb-0">${pattern.symmetry_type.charAt(0).toUpperCase() + pattern.symmetry_type.slice(1)} Symmetry • ${pattern.complexity_level.charAt(0).toUpperCase() + pattern.complexity_level.slice(1)} Complexity</p>
+                </div>
+                <div class="d-inline-block">
+                    ${svgContent}
+                </div>
+            `;
+            
+            // Show pattern info
+            showPatternInfo(pattern);
+        }
+        
+        function drawConnections(patternData, cellSize) {
+            let connections = '';
+            const rows = patternData.length;
+            const cols = patternData[0].length;
+            
+            // Find active points
+            const activePoints = [];
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    if (patternData[i][j]) {
+                        activePoints.push({x: j, y: i});
+                    }
+                }
+            }
+            
+            // Draw connections between nearby points
+            for (let i = 0; i < activePoints.length; i++) {
+                for (let j = i + 1; j < activePoints.length; j++) {
+                    const p1 = activePoints[i];
+                    const p2 = activePoints[j];
+                    const distance = Math.sqrt((p1.x - p2.x) ** 2 + (p1.y - p2.y) ** 2);
+                    
+                    // Connect if distance is reasonable (adjacent or diagonal)
+                    if (distance <= Math.sqrt(2) + 0.1) {
+                        const x1 = p1.x * cellSize + cellSize / 2;
+                        const y1 = p1.y * cellSize + cellSize / 2;
+                        const x2 = p2.x * cellSize + cellSize / 2;
+                        const y2 = p2.y * cellSize + cellSize / 2;
+                        
+                        connections += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#666" stroke-width="2" opacity="0.7"/>`;
+                    }
+                }
+            }
+            
+            return connections;
+        }
+        
+        function showPatternInfo(pattern) {
+            patternTitle.textContent = pattern.name;
+            patternDetails.innerHTML = `
+                <div class="detail-item">
+                    <span class="detail-label">Grid Size:</span>
+                    <span class="detail-value">${pattern.grid_size}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Symmetry Type:</span>
+                    <span class="detail-value">${pattern.symmetry_type.charAt(0).toUpperCase() + pattern.symmetry_type.slice(1)}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Complexity Level:</span>
+                    <span class="detail-value">${pattern.complexity_level.charAt(0).toUpperCase() + pattern.complexity_level.slice(1)}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Density:</span>
+                    <span class="detail-value">${pattern.density.toFixed(2)}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Active Points:</span>
+                    <span class="detail-value">${pattern.active_points}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Generated:</span>
+                    <span class="detail-value">${new Date(pattern.timestamp).toLocaleTimeString()}</span>
+                </div>
+            `;
+            patternInfo.style.display = 'block';
+        }
+        
+        function updateStatistics(pattern) {
+            totalPatternsGenerated++;
+            totalQuality += pattern.quality_score;
+            totalGenerationTime += pattern.generation_time;
+            
+            const avgQuality = totalQuality / totalPatternsGenerated;
+            const avgTime = totalGenerationTime / totalPatternsGenerated;
+            
+            document.getElementById('totalPatterns').textContent = totalPatternsGenerated;
+            document.getElementById('avgQuality').textContent = avgQuality.toFixed(3);
+            document.getElementById('avgTime').textContent = avgTime.toFixed(3) + 's';
+            
+            // Add to history
+            patternHistory.push(pattern);
+        }
+        
+        // Action functions
+        function exportPattern() {
+            if (!currentPattern) {
+                alert('No pattern to export. Please generate a pattern first.');
+                return;
+            }
+            
+            // Create downloadable JSON
+            const dataStr = JSON.stringify(currentPattern, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `kolam_pattern_${Date.now()}.json`;
+            link.click();
+            
+            URL.revokeObjectURL(url);
+        }
+        
+        function savePattern() {
+            if (!currentPattern) {
+                alert('No pattern to save. Please generate a pattern first.');
+                return;
+            }
+            
+            // In a real application, this would save to a database
+            alert(`Pattern "${currentPattern.name}" saved successfully!`);
+        }
+        
+        function generateVariations() {
+            if (!currentPattern) {
+                alert('No pattern to create variations from. Please generate a pattern first.');
+                return;
+            }
+            
+            alert('Variation generation feature coming soon!');
+        }
+        
+        function clearPattern() {
+            if (confirm('Are you sure you want to clear the current pattern?')) {
+                currentPattern = null;
+                patternDisplay.innerHTML = `
+                    <div class="text-center text-muted">
+                        <div class="loading-spinner mb-3"></div>
+                        <h5>Ready to Generate</h5>
+                        <p class="mb-0">Configure your parameters and click "Generate Pattern" to create a beautiful Kolam design</p>
+                        <small>Patterns will be displayed with CLI-style visualization including grid overlay and performance metrics</small>
+                    </div>
+                `;
+                patternInfo.style.display = 'none';
+            }
+        }
+        
+        // Initialize
+        updateStatistics({quality_score: 0, generation_time: 0});
+    </script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolam Pattern Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .generator-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .control-panel {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        .pattern-canvas {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pattern-preview {
+            width: 100%;
+            height: 400px;
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            position: relative;
+        }
+        .pattern-grid {
+            display: grid;
+            gap: 2px;
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 10px;
+        }
+        .pattern-dot {
+            width: 20px;
+            height: 20px;
+            background: #6c757d;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .pattern-dot.active {
+            background: #dc3545;
+            transform: scale(1.2);
+        }
+        .btn-generate {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-generate:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+            transform: translateY(-2px);
+        }
+        .parameter-group {
+            margin-bottom: 1.5rem;
+        }
+        .parameter-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+        .slider-container {
+            position: relative;
+        }
+        .slider-value {
+            position: absolute;
+            right: 0;
+            top: -5px;
+            background: #007bff;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .loading-spinner {
+            display: none;
+        }
+        .pattern-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .metric-item:last-child {
+            border-bottom: none;
+        }
+        .metric-label {
+            font-weight: 600;
+            color: #495057;
+        }
+        .metric-value {
+            color: #007bff;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="generator-container">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="/">
+                    <i class="fas fa-dharmachakra"></i> Kolam Design
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/generator/">Generator</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/gallery/">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/about/">About</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container py-5">
+            <div class="row">
+                <!-- Control Panel -->
+                <div class="col-lg-4">
+                    <div class="control-panel">
+                        <h3 class="mb-4">
+                            <i class="fas fa-cogs"></i> Pattern Parameters
+                        </h3>
+                        
+                        <form id="generator-form">
+                            <!-- Pattern Name -->
+                            <div class="parameter-group">
+                                <label class="parameter-label">Pattern Name</label>
+                                <input type="text" class="form-control" id="pattern-name" placeholder="Enter pattern name">
+                            </div>
+
+                            <!-- Grid Size -->
+                            <div class="parameter-group">
+                                <label class="parameter-label">Grid Size</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label class="form-label">Width</label>
+                                        <input type="number" class="form-control" id="grid-width" min="4" max="20" value="8">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label">Height</label>
+                                        <input type="number" class="form-control" id="grid-height" min="4" max="20" value="8">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Symmetry Type -->
+                            <div class="parameter-group">
+                                <label class="parameter-label">Symmetry Type</label>
+                                <select class="form-select" id="symmetry-type">
+                                    <option value="radial">Radial</option>
+                                    <option value="bilateral">Bilateral</option>
+                                    <option value="rotational">Rotational</option>
+                                    <option value="none">None</option>
+                                </select>
+                            </div>
+
+                            <!-- Complexity Level -->
+                            <div class="parameter-group">
+                                <label class="parameter-label">Complexity Level</label>
+                                <select class="form-select" id="complexity-level">
+                                    <option value="basic">Basic</option>
+                                    <option value="intermediate" selected>Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                    <option value="expert">Expert</option>
+                                </select>
+                            </div>
+
+                            <!-- Density -->
+                            <div class="parameter-group">
+                                <label class="parameter-label">Density</label>
+                                <div class="slider-container">
+                                    <input type="range" class="form-range" id="density-slider" min="0" max="100" value="50">
+                                    <span class="slider-value" id="density-value">50%</span>
+                                </div>
+                            </div>
+
+                            <!-- Seed -->
+                            <div class="parameter-group">
+                                <label class="parameter-label">Random Seed (Optional)</label>
+                                <input type="number" class="form-control" id="seed" placeholder="Leave empty for random">
+                            </div>
+
+                            <!-- Public Pattern -->
+                            <div class="parameter-group">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="is-public">
+                                    <label class="form-check-label" for="is-public">
+                                        Make pattern public
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Generate Button -->
+                            <button type="submit" class="btn btn-generate w-100">
+                                <i class="fas fa-magic"></i> Generate Pattern
+                            </button>
+                        </form>
+
+                        <!-- Loading Spinner -->
+                        <div class="loading-spinner text-center mt-3">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Generating...</span>
+                            </div>
+                            <p class="mt-2">Generating pattern...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pattern Canvas -->
+                <div class="col-lg-8">
+                    <div class="pattern-canvas">
+                        <div class="pattern-preview" id="pattern-preview">
+                            <div class="text-center">
+                                <i class="fas fa-dharmachakra fa-5x text-muted"></i>
+                                <p class="mt-3 text-muted">Configure parameters and generate a pattern</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pattern Information -->
+                    <div class="pattern-info" id="pattern-info" style="display: none;">
+                        <h5>Pattern Information</h5>
+                        <div class="metric-item">
+                            <span class="metric-label">Quality Score</span>
+                            <span class="metric-value" id="quality-score">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Complexity Score</span>
+                            <span class="metric-value" id="complexity-score">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Symmetry Score</span>
+                            <span class="metric-value" id="symmetry-score">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Generation Time</span>
+                            <span class="metric-value" id="generation-time">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Active Dots</span>
+                            <span class="metric-value" id="dots-count">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize the generator
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('generator-form');
+            const densitySlider = document.getElementById('density-slider');
+            const densityValue = document.getElementById('density-value');
+            const patternPreview = document.getElementById('pattern-preview');
+            const patternInfo = document.getElementById('pattern-info');
+            const loadingSpinner = document.querySelector('.loading-spinner');
+
+            // Update density value display
+            densitySlider.addEventListener('input', function() {
+                densityValue.textContent = this.value + '%';
+            });
+
+            // Handle form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                generatePattern();
+            });
+
+            function generatePattern() {
+                // Show loading spinner
+                loadingSpinner.style.display = 'block';
+                patternInfo.style.display = 'none';
+
+                // Get form data
+                const formData = {
+                    name: document.getElementById('pattern-name').value,
+                    grid_size: [
+                        parseInt(document.getElementById('grid-width').value),
+                        parseInt(document.getElementById('grid-height').value)
+                    ],
+                    symmetry_type: document.getElementById('symmetry-type').value,
+                    complexity_level: document.getElementById('complexity-level').value,
+                    density: parseInt(densitySlider.value) / 100,
+                    seed: document.getElementById('seed').value || null,
+                    is_public: document.getElementById('is-public').checked
+                };
+
+                // Generate pattern
+                fetch('/api/generate/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify(formData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        throw new Error(data.error);
+                    }
+                    
+                    // Display pattern
+                    displayPattern(data);
+                    
+                    // Hide loading spinner
+                    loadingSpinner.style.display = 'none';
+                })
+                .catch(error => {
+                    console.error('Error generating pattern:', error);
+                    alert('Error generating pattern: ' + error.message);
+                    loadingSpinner.style.display = 'none';
+                });
+            }
+
+            function displayPattern(pattern) {
+                // Create pattern grid
+                const grid = document.createElement('div');
+                grid.className = 'pattern-grid';
+                grid.style.gridTemplateColumns = `repeat(${pattern.grid_size[0]}, 1fr)`;
+                grid.style.gridTemplateRows = `repeat(${pattern.grid_size[1]}, 1fr)`;
+
+                // Add dots to grid
+                for (let y = 0; y < pattern.grid_size[1]; y++) {
+                    for (let x = 0; x < pattern.grid_size[0]; x++) {
+                        const dot = document.createElement('div');
+                        dot.className = 'pattern-dot';
+                        if (pattern.pattern_data[y][x]) {
+                            dot.classList.add('active');
+                        }
+                        grid.appendChild(dot);
+                    }
+                }
+
+                // Update preview
+                patternPreview.innerHTML = '';
+                patternPreview.appendChild(grid);
+
+                // Update pattern information
+                document.getElementById('quality-score').textContent = (pattern.quality_score * 100).toFixed(1) + '%';
+                document.getElementById('complexity-score').textContent = (pattern.complexity_score * 100).toFixed(1) + '%';
+                document.getElementById('symmetry-score').textContent = (pattern.symmetry_score * 100).toFixed(1) + '%';
+                document.getElementById('generation-time').textContent = pattern.generation_time.toFixed(3) + 's';
+                document.getElementById('dots-count').textContent = pattern.dots_count;
+
+                // Show pattern info
+                patternInfo.style.display = 'block';
+            }
+
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        const cookie = cookies[i].trim();
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+        });
+    </script>
+</body>
+</html>
+
+
